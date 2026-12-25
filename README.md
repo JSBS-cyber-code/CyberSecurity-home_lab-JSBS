@@ -26,3 +26,8 @@ Welcome to my technical portfolio! This repository documents my hands-on labs, t
 * **CET (Level 5 Specialization) in Cybersecurity** — Recently Completed
 * **Partial Qualification in Computer Networks and Systems** — Completed
 * **Current Focus:** Building hands-on SOC / Blue Team home labs & preparing for **ISC2 Certified in Cybersecurity (CC)**
+
+---
+
+### 📫 Connect with me
+* **LinkedIn:** www.linkedin.com/in/jelse-sousa-307a129b
