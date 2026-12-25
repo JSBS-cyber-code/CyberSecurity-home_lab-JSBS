@@ -1,2 +1,28 @@
-# CyberSecurity-home_lab-JSBS
-Hands-on Cybersecurity &amp; SOC Home Labs: Threat detection, SIEM monitoring (Wazuh/Splunk), log analysis, phishing investigations, network traffic analysis (Wireshark), and network security documentation.
+# 🛡️ Cybersecurity & SOC Analyst Home Lab Portfolio
+
+Welcome to my technical portfolio! This repository documents my hands-on labs, threat detection simulations, and incident investigation write-ups focused on **Blue Team / Security Operations (SOC)** workflows.
+
+---
+
+### 🎯 Focus Areas & Tools
+* **SIEM & Log Analysis:** Wazuh, Splunk, Linux Syslog, Windows Event Logs
+* **Network Security & Traffic Analysis:** Wireshark, TCP/IP, DNS, HTTP/S, Firewall rules
+* **Threat Intelligence & Phishing Analysis:** MITRE ATT&CK Framework, VirusTotal, ANY.RUN, Email Header Analysis
+* **Operating Systems & Virtualization:** Linux (Ubuntu, Kali), Windows Server/10, VirtualBox
+
+---
+
+### 📂 Lab Projects & Write-ups
+
+| # | Project Title | Key Tools & Concepts | Status |
+| :--- | :--- | :--- | :--- |
+| **01** | [SSH Brute-Force Detection & Remediation](./01-wazuh-ssh-bruteforce) | Wazuh SIEM, Ubuntu, Kali Linux, MITRE T1110 | 🚧 In Progress |
+| **02** | [Suspicious Network Traffic Investigation](./02-wireshark-traffic-analysis) | Wireshark, PCAP Analysis, DNS/HTTP | 📅 Planned |
+| **03** | [Phishing Email Header & Payload Analysis](./03-phishing-investigation) | Email Headers, VirusTotal, ANY.RUN | 📅 Planned |
+
+---
+
+### 🎓 Education & Qualifications
+* **CET (Level 5 Specialization) in Cybersecurity** — Recently Completed
+* **Partial Qualification in Computer Networks and Systems** — Completed
+* **Current Focus:** Building hands-on SOC / Blue Team home labs & preparing for **ISC2 Certified in Cybersecurity (CC)**
