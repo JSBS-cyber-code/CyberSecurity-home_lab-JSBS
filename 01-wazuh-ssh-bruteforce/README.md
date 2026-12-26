@@ -9,7 +9,7 @@ Simulate an SSH brute-force attack against a Linux server, detect the malicious 
 * **SIEM Server:** Ubuntu Server + Wazuh Manager
 * **Target Machine (Victim):** Ubuntu Linux + Wazuh Agent
 * **Attacker Machine:** Kali Linux (Hydra / SSH client)
-* **Virtualization:** VirtualBox
+* **Virtualization:** VMware Workstation Pro
 
 ---
 
