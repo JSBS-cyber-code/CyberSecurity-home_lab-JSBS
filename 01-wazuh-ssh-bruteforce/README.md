@@ -1,40 +1,47 @@
 # 🛡️ Lab 01: SSH Brute-Force Detection & Remediation with Wazuh SIEM
 
 ## 🎯 Objective
-Simulate an SSH brute-force attack against a Linux server, detect the malicious activity using Wazuh SIEM, analyze the generated security alerts, and apply remediation measures.
+Simulate an SSH brute-force attack from a Kali Linux machine against a monitored Windows 10 endpoint, detect the malicious authentication attempts in Wazuh SIEM, investigate the Windows Security Event Logs, and apply firewall remediation rules.
 
 ---
 
-## 🛠️ Lab Environment
-* **SIEM Server:** Ubuntu Server + Wazuh Manager
-* **Target Machine (Victim):** Ubuntu Linux + Wazuh Agent
-* **Attacker Machine:** Kali Linux (Hydra / SSH client)
-* **Virtualization:** VMware Workstation Pro
+## 🛠️ Lab Architecture & Environment
+* **SIEM Server:** Ubuntu Server 24.04 + Wazuh 4.9 (`wzh-server`)
+* **Monitored Endpoint (Victim):** Windows 10 + Wazuh Agent (`test_vtm-01` — `192.168.220.134`) + OpenSSH Server
+* **Attacker Machine:** Kali Linux (`hydra` brute-force tool)
+* **Virtualization:** VMware Workstation Pro (NAT Network)
+
+*Print 1: Agente `test_vtm-01` ativo no painel do Wazuh*
+<img width="1758" height="503" alt="Print 1, Wazuh_agente_w10" src="https://github.com/user-attachments/assets/334020f7-b7e0-4906-a04a-a19a4d61ee20" />
 
 ---
 
 ## 🔍 Investigation Steps
 
-### 1. Attack Simulation
-*(Explicação breve do comando executado no Kali Linux para testar várias passwords por SSH)*
+### 1. Attack Simulation (Kali Linux)
+Executed a dictionary-based SSH brute-force attack targeting the Windows 10 OpenSSH service using Hydra:
 ```bash
-# Exemplo de comando usado no teste:
-hydra -l user -P rockyou.txt ssh://<IP_DA_VITIMA>
+hydra -l admin -P passwords.txt ssh://192.168.220.134 -t 4
 ```
+*Print 2: Terminal do Kali Linux a executar o ataque Hydra*
+<img width="984" height="559" alt="Print 2, Kali_hydra_brute_force" src="https://github.com/user-attachments/assets/d1912d37-82fd-4b88-bcfa-fbe447890cc3" />
 
-### 2. Alert Detection in Wazuh
-*(Cola aqui uma captura de ecrã do painel do Wazuh a mostrar os alertas de falha de autenticação)*
-* **Attacker IP:** `192.168.x.x`
-* **MITRE ATT&CK Technique:** `T1110 - Brute Force`
-* **Rule ID / Description:** `5710 / 5712 - SSHD brute force trying to get access to the system`
+### 2. Alert Detection & Triage in Wazuh
+Wazuh detected **16 failed authentication events** in real time from the Windows endpoint:
+* **Agent Name:** `test_vtm-01` (ID: `001`)
+* **Wazuh Rule ID:** `60122` (*Logon Failure - Unknown user or bad password*)
+* **Windows Event ID:** `4625` (*An account failed to log on*)
+* **MITRE ATT&CK Mapping:** `T1110` (Brute Force)
 
-### 3. Log Analysis
-*(Cola aqui um excerto do log `/var/log/auth.log` que confirma as tentativas falhadas)*
+*Print 3: Painel Threat Hunting / Events do Wazuh com os alertas e detalhes do Event ID 4625*
+<img width="1766" height="923" alt="Print 3, Wazuh_alerts" src="https://github.com/user-attachments/assets/70811fbb-3293-4366-baf0-c2772e164241" />
 
 ---
 
-## 🛡️ Remediation & Hardening
-To mitigate this threat in a production environment, the following actions were taken:
-1. **Disabled Password Authentication:** Edited `/etc/ssh/sshd_config` (`PasswordAuthentication no`) to enforce SSH key-based authentication.
-2. **Restricted Root Login:** Set `PermitRootLogin no`.
-3. **Active Response / Firewall:** Blocked the attacker's IP address using UFW / Wazuh Active Response.
+## 🛡️ Remediation & Containment
+To contain the threat and harden the Windows endpoint:
+1. **Firewall Containment:** Created an inbound Windows Defender Firewall rule blocking all traffic from the attacker's IP address (`New-NetFirewallRule -DisplayName "Block Kali SSH BruteForce"`).
+2. **Service Hardening Recommendations:** Enforce SSH key-based authentication (`PasswordAuthentication no` in `sshd_config`), restrict allowed users via `AllowUsers`, and implement account lockout policies.
+
+*Print 4: Regra de bloqueio aplicada no PowerShell do Windows 10*
+<img width="1087" height="491" alt="Print 4, Remediation_w10" src="https://github.com/user-attachments/assets/ae3a6335-8f8e-458e-8ecd-f1292d9af34a" />
