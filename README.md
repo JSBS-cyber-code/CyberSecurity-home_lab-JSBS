@@ -17,8 +17,8 @@ Welcome to my technical portfolio! This repository documents my hands-on labs, t
 | # | Project Title | Key Tools & Concepts | Status |
 | :--- | :--- | :--- | :--- |
 | **01** | [SSH Brute-Force Detection & Remediation](./01-wazuh-ssh-bruteforce) | Wazuh SIEM, Windows 10, Kali Linux, MITRE T1110 | ✅ Completed |
-| **02** | [Suspicious Network Traffic Investigation](./02-wireshark-traffic-analysis) | Wireshark, PCAP Analysis, DNS/HTTP | 🚧 In Progress |
-| **03** | [Phishing Email Header & Payload Analysis](./03-phishing-investigation) | Email Headers, VirusTotal, ANY.RUN | 📅 Planned |
+| **02** | [Suspicious Network Traffic Investigation](./02-wireshark-traffic-analysis) | Wireshark, PCAP Analysis, DNS/HTTP | ✅ Completed |
+| **03** | [Phishing Email Header & Payload Analysis](./03-phishing-investigation) | Email Headers, VirusTotal, ANY.RUN | 🚧 In Progress |
 
 ---
 
