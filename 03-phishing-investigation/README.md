@@ -46,6 +46,8 @@ Extracted the SHA-256 hash of a simulated suspicious attachment (EICAR standard 
 *Print 3: Resultados de deteção do hash SHA-256 no VirusTotal*
 <img width="953" height="1817" alt="analise de Hash -VirusTotal_1-" src="https://github.com/user-attachments/assets/d7b66dab-e22f-4c1e-bcb0-59c1d1c29cf9" />
 
+...   ...   ...
+
 <img width="947" height="1204" alt="analise de Hash -VirusTotal_2-" src="https://github.com/user-attachments/assets/2fe4988f-8cd2-46ee-9b15-3c4ea4ba9434" />
 
 ---
